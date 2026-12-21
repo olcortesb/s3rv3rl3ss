@@ -49,9 +49,10 @@ const badge = computed(() => {
   return null
 })
 
-const badgeClass = computed(() => ({
-  'New': 'bg-green-100 text-green-700',
-  'Updated': 'bg-blue-100 text-blue-700',
-  'Recent': 'bg-purple-100 text-purple-700',
-})[badge.value])
+const badgeClass = computed(() => {
+  if (badge.value === 'New') return 'bg-green-100 text-green-700'
+  if (badge.value === 'Updated') return 'bg-blue-100 text-blue-700'
+  if (badge.value === 'Recent') return 'bg-purple-100 text-purple-700'
+  return ''
+})
 </script>
