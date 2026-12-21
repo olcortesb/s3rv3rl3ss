@@ -2,7 +2,14 @@
   <div v-if="service">
     <DataLoader :loading="loading" :error="error" @retry="load">
 
-    <div class="border-b border-gray-200 pb-6 mb-6 max-w-3xl">
+    <nav class="text-sm text-gray-400 mb-6 flex items-center gap-2">
+      <router-link to="/" class="hover:text-gray-900 transition">Providers</router-link>
+      <span>/</span>
+      <router-link :to="`/${props.provider}`" class="hover:text-gray-900 transition capitalize">{{ props.provider.toUpperCase() }}</router-link>
+      <span>/</span>
+      <span class="text-gray-700">{{ service.name }}</span>
+    </nav>
+
       <div class="flex items-center gap-4 mb-3">
         <img :src="iconUrl" :alt="service.name" class="w-10 h-10" :class="props.provider === 'stackit' ? 'brightness-0' : ''" @error="$event.target.style.display='none';$event.target.nextElementSibling.style.display='inline'" />
         <span class="text-3xl" style="display:none">{{ service.icon }}</span>
