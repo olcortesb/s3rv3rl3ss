@@ -1,3 +1,15 @@
+# [1.23.0](https://github.com/olcortesb/s3rv3rl3ss/compare/v1.22.2...v1.23.0) (2026-12-21)
+
+
+### Bug Fixes
+
+* npm audit fix security vulnerabilities ([3abf313](https://github.com/olcortesb/s3rv3rl3ss/commit/3abf313a56a1ddc25e5f69c4d9cdce12e92e2aa5))
+
+
+### Features
+
+* add breadcrumb navigation to ServiceDetail ([dead56c](https://github.com/olcortesb/s3rv3rl3ss/commit/dead56c6420dd5e49c6938558d0b47a108743539))
+
 ## [1.22.2](https://github.com/olcortesb/s3rv3rl3ss/compare/v1.22.1...v1.22.2) (2026-12-21)
 
 
