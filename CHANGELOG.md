@@ -1,3 +1,10 @@
+# [1.22.0](https://github.com/olcortesb/s3rv3rl3ss/compare/v1.21.0...v1.22.0) (2026-12-21)
+
+
+### Features
+
+* disable reinvent page, fix badge colors ([09fabcd](https://github.com/olcortesb/s3rv3rl3ss/commit/09fabcd378ebf31bdc64913f8bcfa208cbf99ce3))
+
 # [1.21.0](https://github.com/olcortesb/s3rv3rl3ss/compare/v1.20.0...v1.21.0) (2026-12-21)
 
 
