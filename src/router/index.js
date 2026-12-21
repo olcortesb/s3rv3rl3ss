@@ -18,7 +18,7 @@ const router = createRouter({
     { path: '/metrics', component: Metrics },
     { path: '/stats', component: Stats },
     { path: '/tools', component: Tools },
-    { path: '/reinvent', component: Reinvent },
+    // { path: '/reinvent', component: Reinvent },
     { path: '/security', component: Security },
     { path: '/:provider', component: ProviderServices, props: true },
     { path: '/:provider/:id', component: ServiceDetail, props: true },

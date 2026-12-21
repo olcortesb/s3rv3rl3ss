@@ -29,17 +29,19 @@
       </div>
     </div>
 
-    <div class="grid grid-cols-3 gap-4 max-w-5xl mx-auto mb-4">
+    <div class="grid grid-cols-2 gap-4 max-w-5xl mx-auto mb-4">
       <router-link to="/security" class="group block border border-gray-200 bg-white hover:border-gray-400 transition-all duration-200 p-5 text-center">
         <svg class="w-8 h-8 block mb-2 mx-auto text-gray-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
         <h2 class="text-sm font-semibold text-gray-900 mb-1">Security</h2>
         <p class="text-xs text-gray-400">AWS Security Bulletins</p>
       </router-link>
+      <!-- re:Invent disabled
       <router-link to="/reinvent" class="group block border border-gray-200 bg-white hover:border-gray-400 transition-all duration-200 p-5 text-center">
         <img src="/icons/reinvent.svg" alt="re:Invent" class="w-8 h-8 block mb-2 mx-auto" />
         <h2 class="text-sm font-semibold text-gray-900 mb-1">re:Invent 2026</h2>
         <p class="text-xs text-gray-400">Nov 30 – Dec 4, Las Vegas</p>
       </router-link>
+      -->
       <router-link to="/tools" class="group block border border-gray-200 bg-white hover:border-gray-400 transition-all duration-200 p-5 text-center">
         <img src="/icons/tools.svg" alt="Tools" class="w-8 h-8 block mb-2 mx-auto" />
         <h2 class="text-sm font-semibold text-gray-900 mb-1">Tools</h2>

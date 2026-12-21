@@ -27,6 +27,7 @@
           >
             <span class="hidden sm:inline">Security</span>
           </router-link>
+          <!-- re:Invent disabled
           <router-link
             to="/reinvent"
             :class="[
@@ -36,6 +37,7 @@
           >
             <span class="hidden sm:inline">re:Invent</span>
           </router-link>
+          -->
           <router-link
             to="/tools"
             :class="[
