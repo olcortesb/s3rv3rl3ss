@@ -137,7 +137,12 @@
           class="w-full mb-3 px-3 py-1.5 border border-gray-200 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
         />
         <ul class="space-y-2">
-          <li v-for="n in filteredNews" :key="n.title" class="flex gap-3 text-sm items-start">
+          <template v-for="(n, i) in filteredNews" :key="n.title">
+          <li v-if="i === 0 || monthLabel(n.date) !== monthLabel(filteredNews[i-1].date)" class="flex items-center gap-2 pt-2 pb-1">
+            <span class="text-xs text-gray-400 font-medium">{{ monthLabel(n.date) }}</span>
+            <span class="flex-1 border-t border-gray-100"></span>
+          </li>
+          <li class="flex gap-3 text-sm items-start">
             <span class="text-gray-400 shrink-0">{{ n.date }}</span>
             <a v-if="n.url" :href="n.url" target="_blank" class="text-gray-700 hover:text-gray-900 underline decoration-gray-300 transition">{{ n.title }}</a>
             <span v-else class="text-gray-700">{{ n.title }}</span>
@@ -151,6 +156,7 @@
               </button>
             </div>
           </li>
+          </template>
         </ul>
         <p v-if="!filteredNews.length" class="text-sm text-gray-400 mt-2">No news match.</p>
     </div>
@@ -203,11 +209,17 @@
             class="w-full mb-3 px-3 py-1.5 border border-gray-200 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
           />
           <ul class="space-y-2">
-            <li v-for="(c, i) in filteredNewsHistory" :key="i" class="flex gap-3 text-sm">
+            <template v-for="(c, i) in filteredNewsHistory" :key="i">
+            <li v-if="i === 0 || monthLabel(c.date) !== monthLabel(filteredNewsHistory[i-1].date)" class="flex items-center gap-2 pt-2 pb-1">
+              <span class="text-xs text-gray-400 font-medium">{{ monthLabel(c.date) }}</span>
+              <span class="flex-1 border-t border-gray-100"></span>
+            </li>
+            <li class="flex gap-3 text-sm">
               <span class="text-gray-400 shrink-0">{{ c.date }}</span>
               <a v-if="c.url" :href="c.url" target="_blank" class="text-gray-700 hover:text-gray-900 underline decoration-gray-300">{{ c.detail }}</a>
               <span v-else class="text-gray-700">{{ c.detail }}</span>
             </li>
+            </template>
           </ul>
           <p v-if="!filteredNewsHistory.length" class="text-sm text-gray-400 mt-2">No news match.</p>
         </div>
@@ -228,11 +240,17 @@
             class="w-full mb-3 px-3 py-1.5 border border-gray-200 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
           />
           <ul class="space-y-2">
-            <li v-for="(c, i) in filteredQuotaChanges" :key="i" class="flex gap-3 text-sm">
+            <template v-for="(c, i) in filteredQuotaChanges" :key="i">
+            <li v-if="i === 0 || monthLabel(c.date) !== monthLabel(filteredQuotaChanges[i-1].date)" class="flex items-center gap-2 pt-2 pb-1">
+              <span class="text-xs text-gray-400 font-medium">{{ monthLabel(c.date) }}</span>
+              <span class="flex-1 border-t border-gray-100"></span>
+            </li>
+            <li class="flex gap-3 text-sm">
               <span class="text-gray-400 shrink-0">{{ c.date }}</span>
               <span class="shrink-0">{{ typeIcon(c.type) }}</span>
               <span class="text-gray-700">{{ c.detail }}</span>
             </li>
+            </template>
           </ul>
           <p v-if="!filteredQuotaChanges.length" class="text-sm text-gray-400 mt-2">No changes match.</p>
           <a :href="quotasUrl" target="_blank" class="inline-block mt-3 text-xs text-gray-500 hover:text-gray-900 underline">View quotas ↗</a>
@@ -381,6 +399,13 @@ const TYPE_ICONS = {
 
 function typeIcon(type) {
   return TYPE_ICONS[type] || '🔹'
+}
+
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
+function monthLabel(date) {
+  if (!date) return ''
+  const [year, month] = date.split('-')
+  return `${MONTHS[parseInt(month, 10) - 1]} ${year}`
 }
 
 function eolLabel(eol) {
