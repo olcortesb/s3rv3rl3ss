@@ -1,3 +1,10 @@
+## [1.24.1](https://github.com/olcortesb/s3rv3rl3ss/compare/v1.24.0...v1.24.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* upgrade node to 22 in amplify build ([e6965c4](https://github.com/olcortesb/s3rv3rl3ss/commit/e6965c497457eb4a8de69d048130ff28f242221b))
+
 # [1.24.0](https://github.com/olcortesb/s3rv3rl3ss/compare/v1.23.0...v1.24.0) (2026-12-21)
 
 
