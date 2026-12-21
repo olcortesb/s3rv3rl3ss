@@ -1,3 +1,10 @@
+## [1.22.2](https://github.com/olcortesb/s3rv3rl3ss/compare/v1.22.1...v1.22.2) (2026-12-21)
+
+
+### Bug Fixes
+
+* badge legend colors and new service icons ([63fa5c9](https://github.com/olcortesb/s3rv3rl3ss/commit/63fa5c9367eb030d4c9e645eb90af79a0133248d))
+
 ## [1.22.1](https://github.com/olcortesb/s3rv3rl3ss/compare/v1.22.0...v1.22.1) (2026-12-21)
 
 
