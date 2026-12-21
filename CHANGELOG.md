@@ -1,3 +1,10 @@
+## [1.24.2](https://github.com/olcortesb/s3rv3rl3ss/compare/v1.24.1...v1.24.2) (2026-12-21)
+
+
+### Bug Fixes
+
+* restore missing div wrapper in ServiceDetail ([26adb23](https://github.com/olcortesb/s3rv3rl3ss/commit/26adb23801dce2b2d79a1b602b15ee7c119f7352))
+
 ## [1.24.1](https://github.com/olcortesb/s3rv3rl3ss/compare/v1.24.0...v1.24.1) (2026-12-21)
 
 
