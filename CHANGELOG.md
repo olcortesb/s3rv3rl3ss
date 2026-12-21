@@ -1,3 +1,10 @@
+## [1.22.1](https://github.com/olcortesb/s3rv3rl3ss/compare/v1.22.0...v1.22.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* add icons for waf, batch, efs, aurora-dsql; fix badge colors safelist ([a6f35b9](https://github.com/olcortesb/s3rv3rl3ss/commit/a6f35b94505f9c2cc7e36e7d6a43143d1bc1e59f))
+
 # [1.22.0](https://github.com/olcortesb/s3rv3rl3ss/compare/v1.21.0...v1.22.0) (2026-12-21)
 
 
