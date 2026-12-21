@@ -49,9 +49,9 @@
     </div>
 
     <div class="flex gap-3 mb-4 text-xs">
-      <span class="px-2 py-0.5 bg-green-50 text-green-700 border border-green-200 text-xs font-medium">New — last 48h</span>
-      <span class="px-2 py-0.5 bg-gray-100 text-gray-600 border border-gray-200 text-xs font-medium">Updated — last 15 days</span>
-      <span class="px-2 py-0.5 bg-gray-50 text-gray-500 border border-gray-200 text-xs font-medium">Recent — last 30 days</span>
+      <span class="px-2 py-0.5 bg-green-100 text-green-700 border border-green-200 text-xs font-medium rounded-full">New — last 48h</span>
+      <span class="px-2 py-0.5 bg-blue-100 text-blue-700 border border-blue-200 text-xs font-medium rounded-full">Updated — last 15 days</span>
+      <span class="px-2 py-0.5 bg-purple-100 text-purple-700 border border-purple-200 text-xs font-medium rounded-full">Recent — last 30 days</span>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
