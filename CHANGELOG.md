@@ -1,3 +1,10 @@
+# [1.25.0](https://github.com/olcortesb/s3rv3rl3ss/compare/v1.24.2...v1.25.0) (2026-12-21)
+
+
+### Features
+
+* collapsible month groups in news lists with auto-open on search ([0d6c578](https://github.com/olcortesb/s3rv3rl3ss/commit/0d6c5780d44b5431ff299d55fc75588f0dd0dd89))
+
 ## [1.24.2](https://github.com/olcortesb/s3rv3rl3ss/compare/v1.24.1...v1.24.2) (2026-12-21)
 
 
