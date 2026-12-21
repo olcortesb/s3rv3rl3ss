@@ -1,3 +1,10 @@
+# [1.26.0](https://github.com/olcortesb/s3rv3rl3ss/compare/v1.25.1...v1.26.0) (2026-12-21)
+
+
+### Features
+
+* collapsible month groups in security bulletins, improve contrast on month headers ([802162d](https://github.com/olcortesb/s3rv3rl3ss/commit/802162dc1d1a2e4e3c3bcf9b6280936502011d5d))
+
 ## [1.25.1](https://github.com/olcortesb/s3rv3rl3ss/compare/v1.25.0...v1.25.1) (2026-12-21)
 
 
