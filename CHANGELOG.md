@@ -1,3 +1,10 @@
+# [1.21.0](https://github.com/olcortesb/s3rv3rl3ss/compare/v1.20.0...v1.21.0) (2026-12-21)
+
+
+### Features
+
+* remove re-invent page ([0a834cb](https://github.com/olcortesb/s3rv3rl3ss/commit/0a834cba78beac9014eee0c3843f3bb811d96485))
+
 # [1.20.0](https://github.com/olcortesb/s3rv3rl3ss/compare/v1.19.1...v1.20.0) (2026-11-18)
 
 
