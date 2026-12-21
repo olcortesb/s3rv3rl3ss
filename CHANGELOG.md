@@ -1,3 +1,10 @@
+# [1.24.0](https://github.com/olcortesb/s3rv3rl3ss/compare/v1.23.0...v1.24.0) (2026-12-21)
+
+
+### Features
+
+* add month separators to news lists ([c457893](https://github.com/olcortesb/s3rv3rl3ss/commit/c4578938ea95d14fd763de442b0b5da088115433))
+
 # [1.23.0](https://github.com/olcortesb/s3rv3rl3ss/compare/v1.22.2...v1.23.0) (2026-12-21)
 
 
