@@ -1,3 +1,10 @@
+## [1.25.1](https://github.com/olcortesb/s3rv3rl3ss/compare/v1.25.0...v1.25.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* upgrade to gray-400 ([702bdea](https://github.com/olcortesb/s3rv3rl3ss/commit/702bdea87302706e1b06b85270ddd47527ab127e))
+
 # [1.25.0](https://github.com/olcortesb/s3rv3rl3ss/compare/v1.24.2...v1.25.0) (2026-12-21)
 
 
