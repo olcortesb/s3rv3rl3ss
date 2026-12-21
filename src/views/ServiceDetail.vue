@@ -10,6 +10,7 @@
       <span class="text-gray-700">{{ service.name }}</span>
     </nav>
 
+    <div class="border-b border-gray-200 pb-6 mb-6 max-w-3xl">
       <div class="flex items-center gap-4 mb-3">
         <img :src="iconUrl" :alt="service.name" class="w-10 h-10" :class="props.provider === 'stackit' ? 'brightness-0' : ''" @error="$event.target.style.display='none';$event.target.nextElementSibling.style.display='inline'" />
         <span class="text-3xl" style="display:none">{{ service.icon }}</span>
