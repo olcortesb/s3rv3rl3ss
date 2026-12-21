@@ -143,8 +143,8 @@
               <button @click="toggleMonth(openNewsMonths, group.month)" class="flex items-center gap-2 w-full pt-2 pb-1 hover:text-gray-700 transition">
                 <span class="text-xs text-gray-400 font-medium">{{ group.month }}</span>
                 <span class="flex-1 border-t border-gray-100"></span>
-                <span class="text-xs text-gray-400">{{ group.items.length }}</span>
-                <span class="text-xs text-gray-400">{{ openNewsMonths.has(group.month) ? '▾' : '▸' }}</span>
+                <span class="text-xs text-gray-500">{{ group.items.length }}</span>
+                <span class="text-xs text-gray-500">{{ openNewsMonths.has(group.month) ? '▾' : '▸' }}</span>
               </button>
               <ul v-show="openNewsMonths.has(group.month)" class="space-y-2 mt-1">
                 <li v-for="n in group.items" :key="n.title" class="flex gap-3 text-sm items-start">
@@ -221,8 +221,8 @@
                 <button @click="toggleMonth(openHistoryMonths, group.month)" class="flex items-center gap-2 w-full pt-2 pb-1 hover:text-gray-700 transition">
                   <span class="text-xs text-gray-400 font-medium">{{ group.month }}</span>
                   <span class="flex-1 border-t border-gray-100"></span>
-                  <span class="text-xs text-gray-400">{{ group.items.length }}</span>
-                  <span class="text-xs text-gray-400">{{ openHistoryMonths.has(group.month) ? '▾' : '▸' }}</span>
+                  <span class="text-xs text-gray-500">{{ group.items.length }}</span>
+                  <span class="text-xs text-gray-500">{{ openHistoryMonths.has(group.month) ? '▾' : '▸' }}</span>
                 </button>
                 <ul v-show="openHistoryMonths.has(group.month)" class="space-y-2 mt-1">
                   <li v-for="(c, i) in group.items" :key="i" class="flex gap-3 text-sm">
@@ -258,8 +258,8 @@
                 <button @click="toggleMonth(openChangesMonths, group.month)" class="flex items-center gap-2 w-full pt-2 pb-1 hover:text-gray-700 transition">
                   <span class="text-xs text-gray-400 font-medium">{{ group.month }}</span>
                   <span class="flex-1 border-t border-gray-100"></span>
-                  <span class="text-xs text-gray-400">{{ group.items.length }}</span>
-                  <span class="text-xs text-gray-400">{{ openChangesMonths.has(group.month) ? '▾' : '▸' }}</span>
+                  <span class="text-xs text-gray-500">{{ group.items.length }}</span>
+                  <span class="text-xs text-gray-500">{{ openChangesMonths.has(group.month) ? '▾' : '▸' }}</span>
                 </button>
                 <ul v-show="openChangesMonths.has(group.month)" class="space-y-2 mt-1">
                   <li v-for="(c, i) in group.items" :key="i" class="flex gap-3 text-sm">
