@@ -138,25 +138,31 @@
           class="w-full mb-3 px-3 py-1.5 border border-gray-200 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
         />
         <ul class="space-y-2">
-          <template v-for="(n, i) in filteredNews" :key="n.title">
-          <li v-if="i === 0 || monthLabel(n.date) !== monthLabel(filteredNews[i-1].date)" class="flex items-center gap-2 pt-2 pb-1">
-            <span class="text-xs text-gray-400 font-medium">{{ monthLabel(n.date) }}</span>
-            <span class="flex-1 border-t border-gray-100"></span>
-          </li>
-          <li class="flex gap-3 text-sm items-start">
-            <span class="text-gray-400 shrink-0">{{ n.date }}</span>
-            <a v-if="n.url" :href="n.url" target="_blank" class="text-gray-700 hover:text-gray-900 underline decoration-gray-300 transition">{{ n.title }}</a>
-            <span v-else class="text-gray-700">{{ n.title }}</span>
-            <div class="shrink-0 flex gap-1">
-              <button @click="copyForLinkedIn(n)" :title="copiedId === n.title ? 'Copied!' : 'Copy post (no link — more reach)'" class="text-gray-400 hover:text-green-600 transition">
-                <svg v-if="copiedId !== n.title" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-                <svg v-else class="w-4 h-4 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          <template v-for="group in newsGroups" :key="group.month">
+            <li>
+              <button @click="toggleMonth(openNewsMonths, group.month)" class="flex items-center gap-2 w-full pt-2 pb-1 hover:text-gray-700 transition">
+                <span class="text-xs text-gray-400 font-medium">{{ group.month }}</span>
+                <span class="flex-1 border-t border-gray-100"></span>
+                <span class="text-xs text-gray-300">{{ group.items.length }}</span>
+                <span class="text-xs text-gray-300">{{ openNewsMonths.has(group.month) ? '▾' : '▸' }}</span>
               </button>
-              <button @click="shareOnLinkedIn(n)" title="Share on LinkedIn (with link)" class="text-blue-600 hover:text-blue-800 transition">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              </button>
-            </div>
-          </li>
+              <ul v-show="openNewsMonths.has(group.month)" class="space-y-2 mt-1">
+                <li v-for="n in group.items" :key="n.title" class="flex gap-3 text-sm items-start">
+                  <span class="text-gray-400 shrink-0">{{ n.date }}</span>
+                  <a v-if="n.url" :href="n.url" target="_blank" class="text-gray-700 hover:text-gray-900 underline decoration-gray-300 transition">{{ n.title }}</a>
+                  <span v-else class="text-gray-700">{{ n.title }}</span>
+                  <div class="shrink-0 flex gap-1">
+                    <button @click="copyForLinkedIn(n)" :title="copiedId === n.title ? 'Copied!' : 'Copy post (no link — more reach)'" class="text-gray-400 hover:text-green-600 transition">
+                      <svg v-if="copiedId !== n.title" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                      <svg v-else class="w-4 h-4 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    </button>
+                    <button @click="shareOnLinkedIn(n)" title="Share on LinkedIn (with link)" class="text-blue-600 hover:text-blue-800 transition">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </button>
+                  </div>
+                </li>
+              </ul>
+            </li>
           </template>
         </ul>
         <p v-if="!filteredNews.length" class="text-sm text-gray-400 mt-2">No news match.</p>
@@ -210,16 +216,22 @@
             class="w-full mb-3 px-3 py-1.5 border border-gray-200 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
           />
           <ul class="space-y-2">
-            <template v-for="(c, i) in filteredNewsHistory" :key="i">
-            <li v-if="i === 0 || monthLabel(c.date) !== monthLabel(filteredNewsHistory[i-1].date)" class="flex items-center gap-2 pt-2 pb-1">
-              <span class="text-xs text-gray-400 font-medium">{{ monthLabel(c.date) }}</span>
-              <span class="flex-1 border-t border-gray-100"></span>
-            </li>
-            <li class="flex gap-3 text-sm">
-              <span class="text-gray-400 shrink-0">{{ c.date }}</span>
-              <a v-if="c.url" :href="c.url" target="_blank" class="text-gray-700 hover:text-gray-900 underline decoration-gray-300">{{ c.detail }}</a>
-              <span v-else class="text-gray-700">{{ c.detail }}</span>
-            </li>
+            <template v-for="group in historyGroups" :key="group.month">
+              <li>
+                <button @click="toggleMonth(openHistoryMonths, group.month)" class="flex items-center gap-2 w-full pt-2 pb-1 hover:text-gray-700 transition">
+                  <span class="text-xs text-gray-400 font-medium">{{ group.month }}</span>
+                  <span class="flex-1 border-t border-gray-100"></span>
+                  <span class="text-xs text-gray-300">{{ group.items.length }}</span>
+                  <span class="text-xs text-gray-300">{{ openHistoryMonths.has(group.month) ? '▾' : '▸' }}</span>
+                </button>
+                <ul v-show="openHistoryMonths.has(group.month)" class="space-y-2 mt-1">
+                  <li v-for="(c, i) in group.items" :key="i" class="flex gap-3 text-sm">
+                    <span class="text-gray-400 shrink-0">{{ c.date }}</span>
+                    <a v-if="c.url" :href="c.url" target="_blank" class="text-gray-700 hover:text-gray-900 underline decoration-gray-300">{{ c.detail }}</a>
+                    <span v-else class="text-gray-700">{{ c.detail }}</span>
+                  </li>
+                </ul>
+              </li>
             </template>
           </ul>
           <p v-if="!filteredNewsHistory.length" class="text-sm text-gray-400 mt-2">No news match.</p>
@@ -241,16 +253,22 @@
             class="w-full mb-3 px-3 py-1.5 border border-gray-200 text-sm focus:outline-none focus:ring-1 focus:ring-gray-400"
           />
           <ul class="space-y-2">
-            <template v-for="(c, i) in filteredQuotaChanges" :key="i">
-            <li v-if="i === 0 || monthLabel(c.date) !== monthLabel(filteredQuotaChanges[i-1].date)" class="flex items-center gap-2 pt-2 pb-1">
-              <span class="text-xs text-gray-400 font-medium">{{ monthLabel(c.date) }}</span>
-              <span class="flex-1 border-t border-gray-100"></span>
-            </li>
-            <li class="flex gap-3 text-sm">
-              <span class="text-gray-400 shrink-0">{{ c.date }}</span>
-              <span class="shrink-0">{{ typeIcon(c.type) }}</span>
-              <span class="text-gray-700">{{ c.detail }}</span>
-            </li>
+            <template v-for="group in changesGroups" :key="group.month">
+              <li>
+                <button @click="toggleMonth(openChangesMonths, group.month)" class="flex items-center gap-2 w-full pt-2 pb-1 hover:text-gray-700 transition">
+                  <span class="text-xs text-gray-400 font-medium">{{ group.month }}</span>
+                  <span class="flex-1 border-t border-gray-100"></span>
+                  <span class="text-xs text-gray-300">{{ group.items.length }}</span>
+                  <span class="text-xs text-gray-300">{{ openChangesMonths.has(group.month) ? '▾' : '▸' }}</span>
+                </button>
+                <ul v-show="openChangesMonths.has(group.month)" class="space-y-2 mt-1">
+                  <li v-for="(c, i) in group.items" :key="i" class="flex gap-3 text-sm">
+                    <span class="text-gray-400 shrink-0">{{ c.date }}</span>
+                    <span class="shrink-0">{{ typeIcon(c.type) }}</span>
+                    <span class="text-gray-700">{{ c.detail }}</span>
+                  </li>
+                </ul>
+              </li>
             </template>
           </ul>
           <p v-if="!filteredQuotaChanges.length" class="text-sm text-gray-400 mt-2">No changes match.</p>
@@ -409,6 +427,25 @@ function monthLabel(date) {
   return `${MONTHS[parseInt(month, 10) - 1]} ${year}`
 }
 
+function groupByMonth(items, dateField = 'date') {
+  const map = new Map()
+  for (const item of items) {
+    const label = monthLabel(item[dateField])
+    if (!map.has(label)) map.set(label, [])
+    map.get(label).push(item)
+  }
+  return Array.from(map.entries()).map(([month, items]) => ({ month, items }))
+}
+
+function toggleMonth(openSet, month) {
+  if (openSet.has(month)) openSet.delete(month)
+  else openSet.add(month)
+}
+
+const openNewsMonths = ref(new Set())
+const openHistoryMonths = ref(new Set())
+const openChangesMonths = ref(new Set())
+
 function eolLabel(eol) {
   const end = new Date(eol)
   const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
@@ -439,11 +476,21 @@ const newsFuse = computed(() => new Fuse(mergedNews.value, {
   ignoreLocation: true,
 }))
 
-const filteredNews = computed(() =>
-  newsSearch.value
+const filteredNews = computed(() => {
+  const results = newsSearch.value
     ? newsFuse.value.search(newsSearch.value).map(r => r.item)
     : mergedNews.value
-)
+  return results
+})
+
+const newsGroups = computed(() => {
+  const groups = groupByMonth(filteredNews.value)
+  if (groups.length) {
+    const months = new Set(newsSearch.value ? groups.map(g => g.month) : [groups[0].month])
+    openNewsMonths.value = months
+  }
+  return groups
+})
 
 const newsHistoryFuse = computed(() => new Fuse(newsHistory.value, {
   keys: ['detail', 'date'],
@@ -451,11 +498,21 @@ const newsHistoryFuse = computed(() => new Fuse(newsHistory.value, {
   ignoreLocation: true,
 }))
 
-const filteredNewsHistory = computed(() =>
-  newsHistorySearch.value
+const filteredNewsHistory = computed(() => {
+  const results = newsHistorySearch.value
     ? newsHistoryFuse.value.search(newsHistorySearch.value).map(r => r.item)
     : newsHistory.value
-)
+  return results
+})
+
+const historyGroups = computed(() => {
+  const groups = groupByMonth(filteredNewsHistory.value)
+  if (groups.length) {
+    const months = new Set(newsHistorySearch.value ? groups.map(g => g.month) : [groups[0].month])
+    openHistoryMonths.value = months
+  }
+  return groups
+})
 
 const quotaChangesFuse = computed(() => new Fuse(quotaChanges.value, {
   keys: ['detail', 'date'],
@@ -463,11 +520,21 @@ const quotaChangesFuse = computed(() => new Fuse(quotaChanges.value, {
   ignoreLocation: true,
 }))
 
-const filteredQuotaChanges = computed(() =>
-  quotaChangesSearch.value
+const filteredQuotaChanges = computed(() => {
+  const results = quotaChangesSearch.value
     ? quotaChangesFuse.value.search(quotaChangesSearch.value).map(r => r.item)
     : quotaChanges.value
-)
+  return results
+})
+
+const changesGroups = computed(() => {
+  const groups = groupByMonth(filteredQuotaChanges.value)
+  if (groups.length) {
+    const months = new Set(quotaChangesSearch.value ? groups.map(g => g.month) : [groups[0].month])
+    openChangesMonths.value = months
+  }
+  return groups
+})
 
 const quotaFuse = computed(() => new Fuse(apiQuotas.value, {
   keys: ['name', 'description', 'value'],
