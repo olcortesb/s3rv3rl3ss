@@ -76,6 +76,12 @@
               <div class="pr-4 min-w-0">
                 <span class="text-sm text-gray-700">{{ l.name }}</span>
                 <span v-if="l.adjustable" class="ml-1 text-xs px-1.5 py-0.5 border border-gray-200 text-gray-500" title="This quota can be increased">adjustable</span>
+                <button
+                  v-if="l.quota_code"
+                  @click="copyQuotaCode(l.quota_code)"
+                  :title="copiedQuotaCode === l.quota_code ? 'Copied!' : 'Copy quota code'"
+                  class="ml-1 text-xs px-1.5 py-0.5 border border-gray-200 text-gray-400 hover:text-gray-700 hover:border-gray-400 transition font-mono"
+                >{{ copiedQuotaCode === l.quota_code ? '✓' : l.quota_code }}</button>
                 <p v-if="l.description" class="text-xs text-gray-400 mt-0.5">{{ l.description }}</p>
               </div>
               <span class="text-sm text-gray-900 font-medium shrink-0">{{ l.value }}</span>
@@ -338,6 +344,13 @@ const PRICING_SUBTITLES = {
 const pricingSubtitle = computed(() => PRICING_SUBTITLES[props.provider] || '')
 
 const copiedId = ref(null)
+const copiedQuotaCode = ref(null)
+
+function copyQuotaCode(code) {
+  navigator.clipboard.writeText(code)
+  copiedQuotaCode.value = code
+  setTimeout(() => { copiedQuotaCode.value = null }, 2000)
+}
 
 function copyForLinkedIn(news) {
   const tag = props.provider.toUpperCase()
