@@ -1,3 +1,10 @@
+# [1.27.0](https://github.com/olcortesb/s3rv3rl3ss/compare/v1.26.0...v1.27.0) (2026-12-22)
+
+
+### Features
+
+* show quota_code as copyable badge in Service Quotas ([5bf591b](https://github.com/olcortesb/s3rv3rl3ss/commit/5bf591b5dd196e118701041a2d99322aa2ebf03c))
+
 # [1.26.0](https://github.com/olcortesb/s3rv3rl3ss/compare/v1.25.1...v1.26.0) (2026-12-21)
 
 
